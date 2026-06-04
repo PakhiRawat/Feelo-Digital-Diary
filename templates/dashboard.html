@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="/static/base.css">
+    <link rel="stylesheet" href="/static/theme.css">
+    <link rel="stylesheet" href="/static/dashboard.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <h2>FEELO</h2>
+    <nav>
+        <a href="/">Write</a>
+        <a href="/todo">To-Do</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/settings">Settings</a>
+        
+    </nav>
+</aside>
+
+<main class="main">
+
+    <h1>Dashboard</h1>
+
+    <!-- GRID -->
+    <div class="dashboard-grid">
+
+        <!-- DONUT -->
+        <div class="card">
+            <h3>Emotion Distribution</h3>
+            <canvas id="donutChart"></canvas>
+        </div>
+
+        <!-- LINE -->
+        <div class="card">
+            <h3>Emotion Trend</h3>
+            <canvas id="lineChart"></canvas>
+        </div>
+
+        <!-- HEATMAP -->
+        <div class="card">
+            <h3>Activity Heatmap</h3>
+            <div id="heatmap"></div>
+        </div>
+
+        <!-- CALENDAR -->
+        <!-- CALENDAR -->
+        <div class="card calendar-card">
+            <h3>Calendar</h3>
+            <div id="calendar"></div>
+        </div>
+
+        <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.css" rel="stylesheet">
+        <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
+
+</main>
+
+<script>
+const labels = JSON.parse('{{ labels | tojson | safe }}');
+const values = JSON.parse('{{ values | tojson | safe }}');
+const heatmapDates = JSON.parse('{{ heatmap_dates | tojson | safe }}');
+const heatmapValues = JSON.parse('{{ heatmap_values | tojson | safe }}');
+const lineLabels = JSON.parse('{{ line_labels | tojson | safe }}');
+const lineValues = JSON.parse('{{ line_values | tojson | safe }}');
+</script>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>

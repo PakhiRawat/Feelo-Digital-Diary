@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>To-Do</title>
+
+    <link rel="stylesheet" href="/static/base.css">
+    <link rel="stylesheet" href="/static/theme.css">
+    <link rel="stylesheet" href="/static/dashboard.css">
+    <link rel="stylesheet" href="/static/todo.css">
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <h2>FEELO</h2>
+    <nav>
+        <a href="/">Write</a>
+        <a href="/todo">To-Do</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/settings">Settings</a>
+    </nav>
+</aside>
+
+<main class="main">
+
+<h1>Planner</h1>
+
+<div class="task-grid">
+
+    <!-- TODO -->
+    <div class="card">
+        <h3>To-Do List</h3>
+        <input type="text" id="todoInput" placeholder="Add task...">
+        <ul id="todoList"></ul>
+    </div>
+
+    <!-- STUDY PLANNER -->
+    <div class="card">
+    <h3>Study Planner</h3>
+
+    <input id="plannerInput" placeholder="Add plan...">
+
+    <ul id="plannerList"></ul>
+</div>
+
+</div>
+
+</main>
+
+<script>
+const todoInput = document.getElementById("todoInput");
+const todoList = document.getElementById("todoList");
+
+const plannerInput = document.getElementById("plannerInput");
+const plannerList = document.getElementById("plannerList");
+
+// ---------- LOAD ----------
+window.onload = function() {
+    const todos = JSON.parse(localStorage.getItem("todos")) || [];
+    const plans = JSON.parse(localStorage.getItem("plans")) || [];
+
+    todos.forEach(t => addTodo(t.text, t.done));
+    plans.forEach(p => addPlanner(p));
+};
+
+// ---------- TODO ----------
+function addTodo(text, done=false) {
+    const li = document.createElement("li");
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = done;
+
+    const span = document.createElement("span");
+    span.innerText = text;
+
+    const delBtn = document.createElement("button");
+    delBtn.innerText = "X";
+
+    if(done){
+        span.style.textDecoration = "line-through";
+        span.style.opacity = "0.6";
+    }
+
+    checkbox.addEventListener("change", () => {
+        span.style.textDecoration = checkbox.checked ? "line-through" : "none";
+        span.style.opacity = checkbox.checked ? "0.6" : "1";
+        saveData();
+    });
+
+    delBtn.onclick = () => {
+        li.remove();
+        saveData();
+    };
+
+    li.append(checkbox, span, delBtn);
+    todoList.appendChild(li);
+}
+
+// ---------- PLANNER ----------
+function addPlanner(text) {
+    const li = document.createElement("li");
+
+    const span = document.createElement("span");
+    span.innerText = text;
+
+    const delBtn = document.createElement("button");
+    delBtn.innerText = "X";
+
+    delBtn.onclick = () => {
+        li.remove();
+        saveData();
+    };
+
+    li.append(span, delBtn);
+    plannerList.appendChild(li);
+}
+
+// ---------- SAVE ----------
+function saveData() {
+    let todos = [];
+    let plans = [];
+
+    document.querySelectorAll("#todoList li").forEach(li => {
+        todos.push({
+            text: li.querySelector("span").innerText,
+            done: li.querySelector("input").checked
+        });
+    });
+
+    document.querySelectorAll("#plannerList li").forEach(li => {
+        plans.push(li.querySelector("span").innerText);
+    });
+
+    localStorage.setItem("todos", JSON.stringify(todos));
+    localStorage.setItem("plans", JSON.stringify(plans));
+}
+
+// ---------- EVENTS ----------
+todoInput.addEventListener("keypress", e => {
+    if(e.key==="Enter"){
+        addTodo(todoInput.value);
+        saveData();
+        todoInput.value="";
+    }
+});
+
+plannerInput.addEventListener("keypress", e => {
+    if(e.key==="Enter"){
+        addPlanner(plannerInput.value);
+        saveData();
+        plannerInput.value="";
+    }
+});
+</script>
+
+</body>
+</html>

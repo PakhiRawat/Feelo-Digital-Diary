@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FEELO</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/static/base.css">
+    <link rel="stylesheet" href="/static/theme.css">
+    <link rel="stylesheet" href="/static/index.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2>FEELO</h2>
+        <nav>
+            <a href="/">Write</a>
+            <a href="/todo">To-Do</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/settings">Settings</a>
+        </nav>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <!-- TITLE -->
+        <h1>Don’t overthink it. Just write.</h1>
+        <p class="subtitle">A space to speak to yourself.</p>
+
+        <!-- INPUT -->
+        <section class="input-section">
+            <form action="/save" method="POST">
+                <textarea name="diary_text" placeholder="Write your thoughts..." required></textarea>
+                <button type="button" id="micBtn" class="save-btn">
+                Speak
+                </button>
+                <button type="submit">Save</button>
+            </form>
+        </section>
+
+        <!-- RECENT ENTRIES -->
+    <section class="recent-section">
+    <div class="recent-header">
+    <h2>Recent Entries</h2>
+    <a href="/entries" class="view-all">View All →</a>
+</div>
+
+<div class="entries-grid">
+    {% for entry in recent_entries %}
+        <div class="entry-card" onclick="window.location='/entries'">
+            <p>{{ entry.text[:100] }}...</p>
+            <span>{{ entry.date }}</span>
+        </div>
+    {% endfor %}
+</div>
+</section>
+
+    </main>
+<script>
+
+const micBtn = document.getElementById("micBtn");
+const textarea = document.querySelector("textarea");
+
+const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+const recognition = new SpeechRecognition();
+
+recognition.lang = "hi-IN";
+recognition.continuous = false;
+
+micBtn.onclick = () => {
+    recognition.start();
+};
+
+recognition.onresult = (event) => {
+    const text = event.results[0][0].transcript;
+
+    textarea.value += text;
+};
+
+</script>
+
+</body>
+</html>

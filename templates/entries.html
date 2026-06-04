@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>All Entries</title>
+
+<link rel="stylesheet" href="/static/base.css">
+<link rel="stylesheet" href="/static/theme.css">
+</head>
+
+<body>
+
+<aside class="sidebar">
+<h2>FEELO</h2>
+<a href="/">Write</a>
+<a href="/dashboard">Dashboard</a>
+<a href="/todo">To-Do</a>
+<a href="/settings">Settings</a>
+</aside>
+
+<main class="main">
+
+<h1>All Entries</h1>
+
+<div class="entries-grid">
+{% for entry in entries %}
+<div class="card">
+<p>{{ entry.text }}</p>
+<span>{{ entry.date }}</span>
+</div>
+{% endfor %}
+</div>
+
+</main>
+</body>
+</html>

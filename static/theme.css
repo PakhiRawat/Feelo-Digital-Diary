@@ -1,0 +1,97 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* BODY */
+body {
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    min-height: 100vh;
+    background: #f5f6fa;
+    color: #1a1a1a;
+}
+
+
+/* SIDEBAR */
+.sidebar {
+    width: 220px;
+    padding: 40px 20px;
+    border-right: 1px solid rgba(0,0,0,0.1);
+}
+
+.sidebar h2 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 30px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: #333;
+    font-size: 0.95rem;
+}
+
+
+/* MAIN AREA */
+.main {
+    flex: 1;
+    padding: 50px;
+}
+
+
+/* HEADINGS */
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 15px;
+}
+
+
+/* TOP EMOTIONS */
+.top-list {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.emotion-card {
+    padding: 15px 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(0,0,0,0.1);
+    min-width: 100px;
+    text-align: center;
+}
+
+
+/* CHART */
+.chart-section {
+    margin-bottom: 50px;
+}
+
+
+/* HEATMAP */
+#heatmap {
+    display: grid;
+    grid-template-columns: repeat(10, 20px);
+    gap: 8px;
+}
+
+.heatmap-box {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+}

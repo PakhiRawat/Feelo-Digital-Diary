@@ -1,0 +1,53 @@
+/* PAGE BASE */
+body {
+    background: #f5f6fa;
+    color: #1a1a1a;
+}
+
+/* GRID */
+.task-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+/* CARD */
+.card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid rgba(0,0,0,0.06);
+}
+
+/* SELECT DROPDOWN */
+select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    margin-top: 10px;
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    background: #6C63FF;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+/* HEADINGS */
+h1 {
+    margin-bottom: 25px;
+}
+
+h3 {
+    margin-bottom: 10px;
+}
